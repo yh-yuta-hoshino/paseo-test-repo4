@@ -16,6 +16,8 @@ Paseo を使う場合はエージェントが実行されるホストまたは�
 
 ## 確認方法
 
+Debian では管理者が `apt-get install python3 nodejs` で必要なランタイムを用意する。動作確認環境は Python 3.11 と Node.js 22。追加の npm パッケージは不要。Paseo と共通スクリプトは PATH 上の python3 を優先し、見つからない場合は `$HOME/.local/bin/python3` を使う。
+
 リポジトリ直下で `sh scripts/doctor.sh` を実行する。必須コマンド、Python の下限、Git 作業ツリーを検査する。任意ツールやコミット設定の不足は警告のみ。通信、認証、署名、派生先固有のツールの動作は検査しない。ツールは自動インストールしない。
 
 ## 準備と終了

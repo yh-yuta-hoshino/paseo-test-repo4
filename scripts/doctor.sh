@@ -2,7 +2,7 @@
 set -eu
 cd "$(dirname "$0")/.."
 failed=0
-for tool in git python3 node sh sed awk grep dirname mkdir rmdir; do
+for tool in git node sh sed awk grep dirname mkdir rmdir; do
     if command -v "$tool" >/dev/null 2>&1; then
         printf 'OK %s\n' "$tool"
     else
@@ -10,11 +10,9 @@ for tool in git python3 node sh sed awk grep dirname mkdir rmdir; do
         failed=1
     fi
 done
-if command -v python3 >/dev/null 2>&1; then
-    if ! python3 -c 'import sys; print(sys.version.split()[0]); sys.exit(sys.version_info < (3,9))'; then
-        echo 'Python 3.9 以上が必要です' >&2
-        failed=1
-    fi
+if ! sh scripts/python.sh -c 'import sys; print("Python", sys.version.split()[0]); sys.exit(sys.version_info < (3,9))'; then
+    echo "Python 3.9 以上が必要です" >&2
+    failed=1
 fi
 if command -v git >/dev/null 2>&1; then
     git --version

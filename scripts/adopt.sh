@@ -1,3 +1,3 @@
 #!/bin/sh
 set -eu
-exec python3 "$(dirname "$0")/template.py" adopt "$@"
+exec sh "$(dirname "$0")/python.sh" "$(dirname "$0")/template.py" adopt "$@"
