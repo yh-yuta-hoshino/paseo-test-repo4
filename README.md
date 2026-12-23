@@ -2,6 +2,8 @@
 
 Paseo と Codex を使って、作業ツリーの準備から変更の検証までを試すリポジトリです。
 
+## 非公式キャラクター「ぱせお」
+
 <p align="center">
   <img src="assets/paseo-cat.svg" width="240" alt="分岐したしっぽを立て、端末から顔を出す猫のぱせお"><br>
   作業ツリーを散歩する猫「ぱせお」<br>
