@@ -53,10 +53,37 @@ def local(root, name):
     return path.read_bytes()
 
 
+def source_url(record):
+    """旧版の記録と、未設定のテンプレートも受け付ける。"""
+    value = record.get("sourceUrl")
+    if value is None:
+        return None
+    message = "sourceUrl は認証情報を含まない HTTPS または Git SSH の URL にしてください"
+    require(isinstance(value, str), message)
+    match = re.fullmatch(
+        r"(?:(?:https://|ssh://git@)([A-Za-z0-9.-]+)(?::([0-9]{1,5}))?/"
+        r"|git@([A-Za-z0-9.-]+):)([A-Za-z0-9._-]+(?:/[A-Za-z0-9._-]+)+)/?", value)
+    require(match, message)
+    host, port, ssh_host, path = match.groups()
+    require(all(re.fullmatch(r"[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?", part)
+                for part in (host or ssh_host).split(".")), message)
+    require(port is None or 0 < int(port) <= 65535, message)
+    require(not {".", ".."} & set(path.split("/")), message)
+    return value
+
+
+def show_source(args):
+    url = source_url(json.loads(local(ROOT, STATE)))
+    require(url, "テンプレート元の sourceUrl が未設定です")
+    print(url)
+
+
 def source(root):
     require(not git(root, "status", "--porcelain"), "変更のないテンプレートを指定してください")
     rev = git(root, "rev-parse", "HEAD").decode().strip()
     config = manifest(git(root, "show", rev + ":" + MANIFEST))
+    url = source_url(json.loads(git(root, "show", rev + ":" + STATE)))
+    print("sourceUrl:", url or "未設定")
     print("templateVersion:", config["templateVersion"], "sourceCommit:", rev)
     return rev, config
 
@@ -85,6 +112,8 @@ def installation(root, config):
     data = json.loads(local(root, STATE))
     require(data["templateVersion"] == config["templateVersion"], "導入版と管理設定が不一致です")
     require(data["installationMode"] in ("bootstrap", "adoption"), "導入方法が不正です")
+    if not source_url(data):
+        print("注意: テンプレート元の sourceUrl が未設定です")
     rev = data["sourceCommit"]
     if rev is None:
         require(data["installationMode"] == "bootstrap", "既存への導入元が未記録です")
@@ -109,7 +138,7 @@ def check(args):
     if states[0] == "開発中":
         require(local(ROOT, "scripts/test.sh"), "scripts/test.sh が必要です")
     scripts = json.loads(local(ROOT, "paseo.json"))["scripts"]
-    for name in ("check", "verify", "project-status", "template-check"):
+    for name in ("check", "verify", "project-status", "template-check", "doctor", "setup", "cleanup"):
         require(scripts.get(name, {}).get("command"), "Paseo の項目が不足: " + name)
     print("管理設定と必須ファイルを確認しました。状態:", states[0])
 
@@ -122,6 +151,9 @@ def upgrade(args):
     head, new = source(ROOT)
     installed = manifest(local(target, MANIFEST))
     record = installation(target, installed)
+    incoming_url = source_url(json.loads(git(ROOT, "show", head + ":" + STATE)))
+    if incoming_url != source_url(record):
+        print("REVIEW-SOURCE テンプレート元の URL が異なります。取得先を確認してください")
     base = record["sourceCommit"]
     require(base, "先にテンプレート元の導入コミットを特定してください")
     require(subprocess.call(["git", "-C", str(ROOT), "merge-base", "--is-ancestor",
@@ -175,6 +207,7 @@ def main():
     cmd = commands.add_parser("adopt")
     cmd.add_argument("target")
     cmd.set_defaults(run=adopt)
+    commands.add_parser("source-url").set_defaults(run=show_source)
     commands.add_parser("check").set_defaults(run=check)
     cmd = commands.add_parser("upgrade")
     cmd.add_argument("target")

@@ -21,6 +21,8 @@ sh scripts/project.sh status
 
 準備時に作業ルート、ブランチ、変更状況が表示され、状態確認で「状態: 開発中」と表示されます。
 
+[開発環境](docs/ENVIRONMENT.md) の診断は `sh scripts/doctor.sh`、終了時の片付けは `sh scripts/cleanup.sh` で実行できます。片付けでは空の `.paseo/tmp/` だけを削除します。
+
 ## 検証例
 
 Codex に「README に作業メモを追記して、差分と検査結果を報告して」と依頼し、Paseo の changes と check で結果を確認します。端末でも同じ差分の概要と検査結果を確認できます。

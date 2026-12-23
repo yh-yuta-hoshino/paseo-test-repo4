@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "templateVersion": "1.0.0",
+  "templateVersion": "1.1.0",
   "files": {
     ".editorconfig": "optional",
     ".gitattributes": "optional",
@@ -24,13 +24,17 @@
     "README.md": "local",
     "docs/ADOPTION.md": "merge",
     "docs/BOOTSTRAP.md": "merge",
+    "docs/ENVIRONMENT.md": "merge",
     "docs/PROJECT.md": "local",
     "docs/SETUP.md": "merge",
     "docs/TEMPLATE.md": "merge",
     "docs/UPGRADE.md": "merge",
     "paseo.json": "merge",
     "scripts/adopt.sh": "merge",
+    "scripts/cleanup.sh": "merge",
+    "scripts/doctor.sh": "merge",
     "scripts/project.sh": "merge",
+    "scripts/setup.sh": "merge",
     "scripts/template-check.sh": "merge",
     "scripts/template.py": "merge",
     "scripts/upgrade.sh": "merge"

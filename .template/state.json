@@ -1,5 +1,6 @@
 {
-  "templateVersion": "1.0.0",
-  "sourceCommit": "ad6c370cbe9b600c4da6678f5ad8132b2a9a1cfe",
+  "templateVersion": "1.1.0",
+  "sourceUrl": "https://github.com/yh-yuta-hoshino/template-base.git",
+  "sourceCommit": "789884d44d94a51d6e986d00176a56d6b16840bd",
   "installationMode": "adoption"
 }
