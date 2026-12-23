@@ -2,6 +2,12 @@
 
 Paseo と Codex を使って、作業ツリーの準備から変更の検証までを試すリポジトリです。
 
+<p align="center">
+  <img src="assets/paseo-cat.svg" width="240" alt="分岐したしっぽを立て、端末から顔を出す猫のぱせお"><br>
+  作業ツリーを散歩する猫「ぱせお」<br>
+  Paseo の非公式・非公認キャラクターです。
+</p>
+
 ## 開始手順
 
 Git、POSIX sh、Node.js が使える環境で、Paseo からこのリポジトリを開き、Codex の作業を開始します。新しい作業ツリーの準備は [paseo.json](paseo.json) に設定済みです。手動で再実行する場合はルートで次を実行します。
