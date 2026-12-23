@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" width="320" height="240" role="img" aria-labelledby="title">
+  <title id="title">分岐したしっぽを立て、端末から顔を出す猫のぱせお</title>
+  <ellipse cx="152" cy="218" rx="115" ry="8" fill="#80daca" opacity=".45"/>
+  <g stroke="#20243c" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <!-- しっぽ -->
+    <path d="M209 197Q264 197 264 153V81M264 150Q294 144 294 119" fill="none" stroke-width="18"/>
+    <path d="M209 197Q264 197 264 153V81M264 150Q294 144 294 119" fill="none" stroke="#ffab57" stroke-width="7"/>
+    <circle cx="264" cy="80" r="11" fill="#54e3c1"/>
+    <circle cx="294" cy="115" r="11" fill="#ffab57"/>
+    <!-- 耳と顔 -->
+    <path fill="#ffab57" d="M66 90L72 27Q73 15 84 22L127 49Q150 44 173 49L216 22Q227 15 228 27L234 90C264 153 194 162 150 162S36 153 66 90Z"/>
+    <path fill="#ff7873" stroke="none" d="M83 72L86 40L108 56ZM217 72L214 40L192 56Z"/>
+    <path fill="#d86838" stroke="none" d="M131 52Q137 85 143 51L157 51Q163 85 169 52Q150 49 131 52"/>
+    <path fill="#fff1d6" stroke="none" d="M68 120Q75 95 106 102Q128 110 150 95Q172 110 194 102Q225 95 232 120Q220 154 150 154T68 120"/>
+    <path d="M108 87v8m84-8v8" stroke-width="12"/>
+    <path d="M135 108q7 12 15 0q8 12 15 0m-18-7h6l-3 3Z" fill="none" stroke-width="4"/>
+    <path d="M87 111h11m104 0h11" stroke="#ff8982" stroke-width="7"/>
+    <path d="M73 102l-28-6m27 18-25 6m180-18 28-6m-27 18 20 5" stroke-width="4"/>
+    <!-- 端末と前足 -->
+    <rect x="54" y="135" width="192" height="80" rx="16" fill="#363b60"/>
+    <path d="M122 162l17 13-17 13m32 0h23" fill="none" stroke="#64f4d0" stroke-width="8"/>
+    <g fill="#fff1d6">
+      <rect x="77" y="125" width="39" height="30" rx="15"/>
+      <rect x="184" y="125" width="39" height="30" rx="15"/>
+    </g>
+    <path d="M91 154v-7m11 7v-7m96 7v-7m11 7v-7" stroke-width="3"/>
+  </g>
+  <path fill="#44cdb1" d="M31 42q2 18 16 20-14 2-16 20-2-18-16-20 14-2 16-20M268 17q1 14 13 16-12 2-13 16-2-14-13-16 11-2 13-16"/>
+</svg>
