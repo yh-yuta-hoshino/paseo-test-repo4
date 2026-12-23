@@ -1,15 +1,25 @@
-# 個人開発用テンプレート
+# paseo-test-repo4
 
-GitHub の **Use this template** で新しいリポジトリを作り、そのリポジトリを Paseo などの開発エージェントで開きます。最初に作りたいものを一文で伝えてください。事前のファイル編集は不要です。
+Paseo と Codex を使って、作業ツリーの準備から変更の検証までを試すリポジトリです。
 
-> AGENTS.md に従ってこの派生リポジトリを初期化し、最初の機能まで実装してください。CSV の支出を月別に集計する CLI が欲しいです。日付と金額を読み、同じ月の金額を合算して表示してください。
+## 開始手順
 
-目的が決まっていない場合は「この派生リポジトリの初期化を始めて」と伝えると、必要な情報から確認します。別セッションでは「プロジェクト記録を読んで続きから進めて」と伝えられます。
+Git、POSIX sh、Node.js が使える環境で、Paseo からこのリポジトリを開き、Codex の作業を開始します。新しい作業ツリーの準備は [paseo.json](paseo.json) に設定済みです。手動で再実行する場合はルートで次を実行します。
 
-- [初回の引き渡し手順](docs/SETUP.md)
-- [プロジェクト記録](docs/PROJECT.md)
-- [エージェント向け指示](AGENTS.md)
-- [個人開発の進め方](.github/CONTRIBUTING.md)
-- [Paseo での開発](.paseo/README.md)
-- [変更履歴](CHANGELOG.md)
-- [セキュリティ対応](.github/SECURITY.md)
+```sh
+sh .paseo/setup.sh
+sh scripts/project.sh status
+```
+
+準備時に作業ルート、ブランチ、変更状況が表示され、状態確認で「状態: 開発中」と表示されます。
+
+## 検証例
+
+Codex に「README に作業メモを追記して、差分と検査結果を報告して」と依頼し、Paseo の changes と check で結果を確認します。端末でも同じ差分の概要と検査結果を確認できます。
+
+```sh
+git diff --stat && git diff --cached --stat
+sh .paseo/check.sh
+```
+
+README の変更が表示され、差分の空白、[プロジェクト記録](docs/PROJECT.md)、Paseo の設定の検査が終了コード 0 で完了すれば成功です。
