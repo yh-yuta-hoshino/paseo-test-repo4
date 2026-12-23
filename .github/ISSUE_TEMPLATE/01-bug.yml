@@ -1,0 +1,14 @@
+name: 不具合メモ
+description: 再現方法と修正後の確認点を残す
+body:
+  - type: textarea
+    id: symptoms
+    attributes:
+      label: 現象と期待する動作
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: 再現手順と環境
+      description: ログを貼る場合は機密情報を除く。脆弱性は SECURITY.md に従う。
